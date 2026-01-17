@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Letter For You 💕</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&family=Comfortaa:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Background animated elements -->
+    <div class="bg-decoration">
+        <div class="floating-heart">💗</div>
+        <div class="floating-heart">💕</div>
+        <div class="floating-heart">💖</div>
+        <div class="floating-heart">✨</div>
+        <div class="floating-heart">🌸</div>
+        <div class="floating-heart">💗</div>
+        <div class="floating-heart">💕</div>
+        <div class="floating-heart">✨</div>
+    </div>
+
+    <!-- Audio Toggle Button -->
+    <button class="audio-toggle" id="audioToggle" title="Toggle soft music">🎵</button>
+
+    <!-- Page Container -->
+    <div class="page-container">
+
+        <!-- PAGE 1: HOME -->
+        <section class="page page-1 active">
+            <div class="page-content">
+                <div class="hero-section">
+                    <div class="floating-emoji-large">💗</div>
+                    <h1 class="title fade-in">Hey My Love</h1>
+                    <p class="subtitle fade-in-delay">I have something important to tell you...</p>
+                </div>
+
+                <div class="intro-text fade-in-delay-2">
+                    <p>I've been thinking about us, and I realized I need to say something I should have said sooner.</p>
+                    <p>I'm sorry.</p>
+                    <p>Please, let me explain everything...</p>
+                </div>
+
+                <div class="hearts-animation">
+                    <span class="heart-float">💕</span>
+                    <span class="heart-float">💖</span>
+                    <span class="heart-float">💗</span>
+                </div>
+            </div>
+
+            <button class="nav-button liquid-button" onclick="nextPage()">
+                <span>Please Tap This</span> 🥺
+            </button>
+        </section>
+
+        <!-- PAGE 2: REGRET & UNDERSTANDING -->
+        <section class="page page-2">
+            <div class="page-content">
+                <div class="message-card glass">
+                    <h2 class="section-title fade-in-on-view">I Feel Your Pain</h2>
+                    <div class="divider"></div>
+                    <p class="message-text fade-in-on-view">
+                        I know I hurt you, and that realization sits heavy in my chest. 
+                        You deserve so much better than that. 💔
+                    </p>
+                    <p class="message-text fade-in-on-view">
+                        Every moment we've spent together means the world to me, and I should have shown that more clearly. 
+                        I understand why you felt the way you did, and honestly... you were right to feel that way. 🥹
+                    </p>
+                    <p class="message-text fade-in-on-view">
+                        I want you to know that this isn't just empty words. 
+                        I've really thought about this, and I'm truly sorry for making you feel like anything less than extraordinary. 💕
+                    </p>
+                </div>
+
+                <div class="floating-decoration">
+                    <span>🌸</span>
+                    <span>✨</span>
+                </div>
+            </div>
+
+            <button class="nav-button liquid-button" onclick="nextPage()">
+                I Have Something More to Say 💌
+            </button>
+        </section>
+
+        <!-- PAGE 3: SPECIAL REASONS -->
+        <section class="page page-3">
+            <div class="page-content">
+                <h2 class="section-title fade-in-on-view">Why You're So Special</h2>
+                <div class="divider"></div>
+
+                <div class="reasons-container">
+                    <div class="reason-card glass fade-in-on-view">
+                        <span class="reason-emoji">😊</span>
+                        <h3>Your Kindness</h3>
+                        <p>The way you make everyone around you feel seen and loved is pure magic.</p>
+                    </div>
+
+                    <div class="reason-card glass fade-in-on-view">
+                        <span class="reason-emoji">🌟</span>
+                        <h3>Your Strength</h3>
+                        <p>You inspire me every day with your courage and resilience. You're a force of nature.</p>
+                    </div>
+
+                    <div class="reason-card glass fade-in-on-view">
+                        <span class="reason-emoji">💖</span>
+                        <h3>Your Heart</h3>
+                        <p>The love you give is genuine, pure, and absolutely beautiful. I'm so lucky to receive it.</p>
+                    </div>
+
+                    <div class="reason-card glass fade-in-on-view">
+                        <span class="reason-emoji">🎨</span>
+                        <h3>Your Creativity</h3>
+                        <p>The way you see the world and express yourself is uniquely you, and it's breathtaking.</p>
+                    </div>
+
+                    <div class="reason-card glass fade-in-on-view">
+                        <span class="reason-emoji">🌈</span>
+                        <h3>Your Joy</h3>
+                        <p>When you laugh, the whole world becomes brighter. You're my sunshine on dark days.</p>
+                    </div>
+
+                    <div class="reason-card glass fade-in-on-view">
+                        <span class="reason-emoji">💫</span>
+                        <h3>Your Spirit</h3>
+                        <p>Everything about you makes me want to be a better person. You're my inspiration.</p>
+                    </div>
+                </div>
+
+                <div class="floating-hearts-bg">
+                    <span class="float-heart">💕</span>
+                    <span class="float-heart">✨</span>
+                    <span class="float-heart">🌸</span>
+                    <span class="float-heart">💗</span>
+                    <span class="float-heart">💖</span>
+                </div>
+            </div>
+
+            <button class="nav-button liquid-button" onclick="nextPage()">
+                One Last Thing 💖
+            </button>
+        </section>
+
+        <!-- PAGE 4: FINAL MESSAGE -->
+        <section class="page page-4">
+            <div class="page-content">
+                <div class="final-heart-animation">
+                    <div class="big-heart">💗</div>
+                </div>
+
+                <h2 class="final-title fade-in-on-view">I'm Truly Sorry</h2>
+                <div class="divider"></div>
+
+                <div class="final-message glass">
+                    <p class="final-text fade-in-on-view">
+                        If I could turn back time, I would. But since I can't, I'm promising you this:
+                    </p>
+
+                    <ul class="promises-list">
+                        <li class="fade-in-on-view">I promise to be more thoughtful of your feelings</li>
+                        <li class="fade-in-on-view">I promise to listen more and react less</li>
+                        <li class="fade-in-on-view">I promise to show you every day how much you mean to me</li>
+                        <li class="fade-in-on-view">I promise to be better for us</li>
+                    </ul>
+
+                    <p class="final-question fade-in-on-view">
+                        You mean everything to me. Will you give me another chance to prove that? 💕
+                    </p>
+
+                    <p class="final-close fade-in-on-view">
+                        All my love,<br>
+                        Always yours 💖
+                    </p>
+                </div>
+
+                <div class="floating-celebration">
+                    <span class="celebrate">✨</span>
+                    <span class="celebrate">💕</span>
+                    <span class="celebrate">🌸</span>
+                    <span class="celebrate">💖</span>
+                    <span class="celebrate">✨</span>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Hidden Audio Element - Peaceful Emotional Background Music -->
+    <audio id="bgMusic" loop autoplay muted>
+        <!-- Primary: Beautiful emotional piano piece -->
+        <source src="https://www.bensound.com/bensound-music/bensound-romance.mp3" type="audio/mpeg">
+        <!-- Fallback: Peaceful ambient music -->
+        <source src="https://www.bensound.com/bensound-music/bensound-slowmotion.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,832 @@
+/* ==========================================
+   APOLOGY WEBSITE - STYLESHEET
+   Cute, Romantic, Glassmorphism + Liquid OS
+   ========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ==========================================
+   ROOT COLORS & VARIABLES
+   ========================================== */
+:root {
+    /* Pastel Color Palette */
+    --pink-light: #ffd4e8;
+    --pink-medium: #ffb6d9;
+    --pink-dark: #ff91c9;
+    --purple-light: #e6d9f0;
+    --purple-medium: #d9bfef;
+    --purple-dark: #c09ee8;
+    --blush: #ffc9d6;
+    --peach: #ffd9cc;
+    --white: #ffffff;
+    --white-transparent: rgba(255, 255, 255, 0.8);
+    --glass-bg: rgba(255, 255, 255, 0.15);
+    --glass-border: rgba(255, 255, 255, 0.25);
+    
+    /* Gradients */
+    --gradient-main: linear-gradient(135deg, #ff91c9 0%, #d9bfef 50%, #ffc9d6 100%);
+    --gradient-secondary: linear-gradient(135deg, #ffb6d9 0%, #e6d9f0 100%);
+    
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+}
+
+/* ==========================================
+   BODY & MAIN LAYOUT
+   ========================================== */
+html, body {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    font-family: 'Nunito', 'Comfortaa', sans-serif;
+    background: var(--gradient-main);
+    color: #2a2a2a;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* ==========================================
+   BACKGROUND DECORATIONS
+   ========================================== */
+.bg-decoration {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.floating-heart {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.4;
+    animation: float 6s ease-in-out infinite, sway 3s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.floating-heart:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s, 0s; }
+.floating-heart:nth-child(2) { top: 20%; right: 10%; animation-delay: 1s, 0.5s; }
+.floating-heart:nth-child(3) { top: 50%; left: 15%; animation-delay: 2s, 1s; }
+.floating-heart:nth-child(4) { top: 70%; right: 5%; animation-delay: 3s, 1.5s; }
+.floating-heart:nth-child(5) { top: 30%; right: 20%; animation-delay: 1.5s, 2s; }
+.floating-heart:nth-child(6) { top: 60%; left: 10%; animation-delay: 2.5s, 0.8s; }
+.floating-heart:nth-child(7) { top: 15%; left: 50%; animation-delay: 0.5s, 1.2s; }
+.floating-heart:nth-child(8) { top: 80%; right: 30%; animation-delay: 3.5s, 0.3s; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-30px); }
+}
+
+@keyframes sway {
+    0%, 100% { transform: translateX(0px); }
+    50% { transform: translateX(10px); }
+}
+
+/* ==========================================
+   AUDIO TOGGLE BUTTON
+   ========================================== */
+.audio-toggle {
+    position: fixed;
+    top: var(--spacing-md);
+    right: var(--spacing-md);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid var(--pink-dark);
+    background: var(--white-transparent);
+    backdrop-filter: blur(10px);
+    cursor: pointer;
+    font-size: 1.5rem;
+    transition: all 0.3s ease;
+    z-index: 100;
+    box-shadow: 0 8px 32px rgba(255, 145, 201, 0.2);
+}
+
+.audio-toggle:hover {
+    background: var(--pink-light);
+    transform: scale(1.1);
+    box-shadow: 0 12px 40px rgba(255, 145, 201, 0.3);
+}
+
+.audio-toggle:active {
+    transform: scale(0.95);
+}
+
+/* ==========================================
+   PAGE CONTAINER & PAGES
+   ========================================== */
+.page-container {
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+    z-index: 10;
+    display: block;
+    overflow: visible;
+}
+
+.page {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: calc(60px + var(--spacing-lg)) var(--spacing-lg) calc(130px + var(--spacing-lg)) var(--spacing-lg);
+    opacity: 0;
+    transform: translateX(100px);
+    transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    pointer-events: none;
+    overflow-y: scroll;
+    overflow-x: hidden;
+    z-index: 10;
+}
+
+.page.active {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+}
+
+.page-content {
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--spacing-lg);
+    animation: slideUp 0.8s ease-out;
+    padding: var(--spacing-lg) 0;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   PAGE 1 - HOME
+   ========================================== */
+.hero-section {
+    text-align: center;
+    position: relative;
+    margin-bottom: var(--spacing-lg);
+}
+
+.floating-emoji-large {
+    font-size: 5rem;
+    animation: bounce 2s ease-in-out infinite;
+    margin-bottom: var(--spacing-md);
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+.title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 3rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #ff91c9, #d9bfef);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: var(--spacing-sm);
+    letter-spacing: -1px;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #3a3a3a;
+    font-weight: 400;
+}
+
+.intro-text {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 2px solid var(--glass-border);
+    border-radius: 30px;
+    padding: var(--spacing-lg);
+    text-align: center;
+    color: #2a2a2a;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    box-shadow: 0 8px 32px rgba(255, 145, 201, 0.15);
+}
+
+.intro-text p {
+    margin-bottom: var(--spacing-sm);
+}
+
+.intro-text p:last-child {
+    margin-bottom: 0;
+    font-weight: 600;
+    color: #ff91c9;
+}
+
+.hearts-animation {
+    display: flex;
+    gap: var(--spacing-lg);
+    justify-content: center;
+    margin-top: var(--spacing-md);
+}
+
+.heart-float {
+    font-size: 1.5rem;
+    animation: heartBeat 1.2s ease-in-out infinite;
+}
+
+.heart-float:nth-child(1) { animation-delay: 0s; }
+.heart-float:nth-child(2) { animation-delay: 0.2s; }
+.heart-float:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+}
+
+/* ==========================================
+   FADE IN ANIMATIONS
+   ========================================== */
+.fade-in {
+    animation: fadeInDown 0.8s ease-out;
+}
+
+.fade-in-delay {
+    animation: fadeInDown 0.8s ease-out 0.2s both;
+}
+
+.fade-in-delay-2 {
+    animation: fadeInDown 0.8s ease-out 0.4s both;
+}
+
+.fade-in-on-view {
+    animation: fadeInUp 0.8s ease-out 0.3s both;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   GLASS CARDS
+   ========================================== */
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 2px solid var(--glass-border);
+    border-radius: 30px;
+    padding: var(--spacing-lg);
+    box-shadow: 0 8px 32px rgba(255, 145, 201, 0.15);
+    transition: all 0.3s ease;
+}
+
+.glass:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.35);
+    box-shadow: 0 12px 40px rgba(255, 145, 201, 0.2);
+    transform: translateY(-5px);
+}
+
+/* ==========================================
+   PAGE 2 - REGRET & UNDERSTANDING
+   ========================================== */
+.message-card {
+    text-align: center;
+    width: 100%;
+    margin-bottom: var(--spacing-lg);
+}
+
+.section-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #ff91c9, #d9bfef);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: var(--spacing-md);
+}
+
+.divider {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, #ff91c9, #d9bfef);
+    border-radius: 2px;
+    margin: var(--spacing-md) auto;
+}
+
+.message-text {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #2a2a2a;
+    margin-bottom: var(--spacing-md);
+    text-align: center;
+}
+
+.floating-decoration {
+    display: flex;
+    gap: var(--spacing-xl);
+    justify-content: center;
+    font-size: 2rem;
+    margin-top: var(--spacing-lg);
+}
+
+.floating-decoration span {
+    animation: float 4s ease-in-out infinite;
+}
+
+.floating-decoration span:nth-child(2) {
+    animation-delay: 1s;
+}
+
+/* ==========================================
+   PAGE 3 - SPECIAL REASONS
+   ========================================== */
+.reasons-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: var(--spacing-md);
+    width: 100%;
+    margin: var(--spacing-lg) 0;
+}
+
+.reason-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: var(--spacing-md);
+    cursor: pointer;
+}
+
+.reason-card:hover {
+    transform: translateY(-8px);
+}
+
+.reason-emoji {
+    font-size: 3rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.reason-card h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #ff91c9;
+    margin-bottom: var(--spacing-xs);
+}
+
+.reason-card p {
+    font-size: 0.95rem;
+    color: #2a2a2a;
+    line-height: 1.5;
+}
+
+.floating-hearts-bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.float-heart {
+    position: absolute;
+    font-size: 1.5rem;
+    opacity: 0.2;
+    animation: float 8s ease-in-out infinite;
+}
+
+.float-heart:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+.float-heart:nth-child(2) { top: 30%; right: 10%; animation-delay: 1s; }
+.float-heart:nth-child(3) { top: 50%; left: 5%; animation-delay: 2s; }
+.float-heart:nth-child(4) { top: 60%; right: 20%; animation-delay: 3s; }
+.float-heart:nth-child(5) { top: 80%; left: 15%; animation-delay: 1.5s; }
+
+/* ==========================================
+   PAGE 4 - FINAL MESSAGE
+   ========================================== */
+.final-heart-animation {
+    margin-bottom: var(--spacing-lg);
+    position: relative;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.big-heart {
+    font-size: 6rem;
+    animation: heartGlow 2s ease-in-out infinite;
+}
+
+@keyframes heartGlow {
+    0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 10px rgba(255, 145, 201, 0.5));
+    }
+    50% {
+        transform: scale(1.1);
+        filter: drop-shadow(0 0 30px rgba(255, 145, 201, 0.8));
+    }
+}
+
+.final-title {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+.final-message {
+    text-align: center;
+    width: 100%;
+    margin-bottom: var(--spacing-lg);
+}
+
+.final-text {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #2a2a2a;
+    margin-bottom: var(--spacing-md);
+    font-weight: 500;
+}
+
+.promises-list {
+    list-style: none;
+    margin: var(--spacing-lg) 0;
+    text-align: left;
+}
+
+.promises-list li {
+    padding: var(--spacing-sm) 0;
+    padding-left: var(--spacing-lg);
+    position: relative;
+    font-size: 1rem;
+    color: #2a2a2a;
+    line-height: 1.6;
+}
+
+.promises-list li:before {
+    content: "💖";
+    position: absolute;
+    left: 0;
+    font-size: 1.1rem;
+}
+
+.final-question {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #ff91c9;
+    margin: var(--spacing-lg) 0 var(--spacing-md) 0;
+}
+
+.final-close {
+    font-size: 1.1rem;
+    color: #3a3a3a;
+    line-height: 1.8;
+    font-style: italic;
+    margin-top: var(--spacing-md);
+}
+
+.floating-celebration {
+    display: flex;
+    gap: var(--spacing-lg);
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-top: var(--spacing-xl);
+}
+
+.celebrate {
+    animation: celebrate 3s ease-in-out infinite;
+}
+
+.celebrate:nth-child(1) { animation-delay: 0s; }
+.celebrate:nth-child(2) { animation-delay: 0.3s; }
+.celebrate:nth-child(3) { animation-delay: 0.6s; }
+.celebrate:nth-child(4) { animation-delay: 0.9s; }
+.celebrate:nth-child(5) { animation-delay: 1.2s; }
+
+@keyframes celebrate {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(-15px) rotate(10deg);
+        opacity: 0.8;
+    }
+}
+
+/* ==========================================
+   LIQUID BUTTONS
+   ========================================== */
+.nav-button {
+    position: fixed;
+    bottom: var(--spacing-lg);
+    left: 50%;
+    transform: translateX(-50%);
+    
+    padding: 1rem 2.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 10px 30px rgba(255, 145, 201, 0.3);
+    color: var(--white);
+    z-index: 20;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+.liquid-button {
+    background: linear-gradient(135deg, #ff91c9, #ffb6d9, #d9bfef);
+    background-size: 200% 200%;
+    position: relative;
+    overflow: hidden;
+}
+
+.liquid-button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.3);
+    transition: left 0.5s ease;
+}
+
+.liquid-button:hover {
+    transform: translateX(-50%) scale(1.08);
+    box-shadow: 0 15px 45px rgba(255, 145, 201, 0.5);
+    animation: liquidPulse 0.6s ease-out;
+    background-position: 200% 0;
+}
+
+.liquid-button:active {
+    transform: translateX(-50%) scale(0.95);
+    box-shadow: 0 5px 15px rgba(255, 145, 201, 0.3);
+}
+
+.liquid-button::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+@keyframes liquidPulse {
+    0%, 100% {
+        box-shadow: 0 15px 45px rgba(255, 145, 201, 0.5);
+    }
+    50% {
+        box-shadow: 0 20px 60px rgba(255, 145, 201, 0.7);
+    }
+}
+
+.liquid-button span {
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s ease;
+}
+
+.liquid-button:hover span {
+    letter-spacing: 1px;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN - MOBILE FIRST
+   ========================================== */
+
+/* Tablets and larger phones */
+@media (min-width: 600px) {
+    .title {
+        font-size: 3.5rem;
+    }
+
+    .page-content {
+        max-width: 600px;
+    }
+
+    .reasons-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Tablets and desktops */
+@media (min-width: 768px) {
+    .title {
+        font-size: 4rem;
+    }
+
+    .section-title {
+        font-size: 2.8rem;
+    }
+
+    .page-content {
+        max-width: 700px;
+    }
+
+    .reasons-container {
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--spacing-lg);
+    }
+
+    .reason-card {
+        padding: var(--spacing-lg);
+    }
+
+    .nav-button {
+        padding: 1.2rem 3rem;
+        font-size: 1.1rem;
+    }
+
+    .floating-emoji-large {
+        font-size: 6rem;
+    }
+
+    .big-heart {
+        font-size: 7rem;
+    }
+}
+
+/* Large desktops */
+@media (min-width: 1024px) {
+    .title {
+        font-size: 4.5rem;
+    }
+
+    .section-title {
+        font-size: 3.2rem;
+    }
+
+    .page-content {
+        max-width: 900px;
+    }
+
+    .floating-emoji-large {
+        font-size: 7rem;
+    }
+
+    .nav-button {
+        padding: 1.3rem 3.5rem;
+        font-size: 1.2rem;
+    }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+    .page {
+        padding: var(--spacing-md) var(--spacing-md) calc(130px + var(--spacing-md)) var(--spacing-md);
+    }
+
+    .title {
+        font-size: 2.2rem;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+    }
+
+    .reason-card {
+        padding: var(--spacing-md);
+    }
+
+    .reason-emoji {
+        font-size: 2.5rem;
+    }
+
+    .reason-card h3 {
+        font-size: 1rem;
+    }
+
+    .reason-card p {
+        font-size: 0.9rem;
+    }
+
+    .nav-button {
+        padding: 0.9rem 2rem;
+        font-size: 0.95rem;
+        bottom: var(--spacing-md);
+    }
+
+    .floating-emoji-large {
+        font-size: 4rem;
+    }
+
+    .big-heart {
+        font-size: 5rem;
+    }
+
+    .floating-heart {
+        font-size: 1.5rem;
+    }
+
+    .intro-text {
+        padding: var(--spacing-md);
+        font-size: 1rem;
+    }
+
+    .message-text {
+        font-size: 1rem;
+    }
+
+    .final-close {
+        font-size: 1rem;
+    }
+
+    .promises-list li {
+        font-size: 0.95rem;
+        padding-left: var(--spacing-md);
+    }
+}
+
+/* Very small phones */
+@media (max-width: 360px) {
+    .title {
+        font-size: 1.8rem;
+    }
+
+    .subtitle {
+        font-size: 0.95rem;
+    }
+
+    .floating-emoji-large {
+        font-size: 3rem;
+    }
+
+    .big-heart {
+        font-size: 4rem;
+    }
+
+    .nav-button {
+        padding: 0.8rem 1.5rem;
+        font-size: 0.9rem;
+    }
+
+    .reasons-container {
+        grid-template-columns: 1fr;
+    }
+}
